@@ -1,0 +1,20 @@
+
+Unlimited, 40 games
+level            turns  doubles    early   absurd    worst   missed err/turn |  takes  wrong err/take
+Beginner          2276      399       40        0     0.24       13   0.0051 |    626     16   0.0048
+Casual            2276      377        9        0     0.16        4   0.0023 |    626      8   0.0023
+Intermediate      2276      365        0        0     0.06        2   0.0012 |    626      1   0.0008
+Advanced          2276      348        0        0     0.04        0   0.0005 |    626      0   0.0001
+Expert            2276      297        0        0     0.00        0   0.0000 |    626      0   0.0000
+World class       2276      399        0        0     0.00        0   0.0000 |    626      0   0.0000
+
+First game of a match to 7, 40 games
+level            turns  doubles    early   absurd    worst   missed err/turn |  takes  wrong err/take
+Beginner          2305      370       48        0     0.25       22   0.0061 |    644     14   0.0042
+Casual            2305      347       17        0     0.19       13   0.0030 |    644      4   0.0015
+Intermediate      2305      352        0        0     0.07        2   0.0011 |    644      0   0.0005
+Advanced          2305      344        0        0     0.04        2   0.0005 |    644      0   0.0002
+Expert            2305      285        0        0     0.00        2   0.0001 |    644      0   0.0000
+World class       2305      396        0        0     0.00        0   0.0000 |    644      0   0.0000
+
+best divisor for the built-in win estimate: 42.2

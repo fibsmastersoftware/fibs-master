@@ -1,0 +1,29 @@
+Positions: 54264 (every home board with 0-15 checkers)
+
+=== All home boards with all 15 checkers (15504 positions) ===
+method                      avg rolls  extra rolls  win%% vs best cost (win%%)
+best play (reference)          8.3615       0.0000         63.04%        0.00%
+usual, higher die first        8.5114       0.1499         59.39%        3.65%
+usual, lower die first         8.5638       0.2023         58.03%        5.01%
+gaps,  higher die first        8.4041       0.0426         61.94%        1.10%
+gaps,  lower die first         8.4643       0.1028         60.32%        2.72%
+gaps vs usual (higher die first): gaps better in 86.6%, worse in 13.2%, identical in 0.2%
+  largest gain for gaps 0.544 rolls, largest loss 0.140 rolls
+
+=== Real bear-off starts from computer-vs-computer games (4892 positions) ===
+method                      avg rolls  extra rolls  win%% vs best cost (win%%)
+best play (reference)          7.4227       0.0000         66.02%        0.00%
+usual, higher die first        7.4842       0.0615         64.21%        1.81%
+usual, lower die first         7.5154       0.0928         63.19%        2.82%
+gaps,  higher die first        7.4415       0.0188         65.44%        0.58%
+gaps,  lower die first         7.4770       0.0543         64.26%        1.76%
+gaps vs usual (higher die first): gaps better in 84.2%, worse in 15.0%, identical in 0.8%
+  largest gain for gaps 0.537 rolls, largest loss 0.108 rolls
+
+=== Examples (expected rolls: best / usual / gaps, higher die first) ===
+  [6pt..1pt] 15  0  0  0  0  0 :  12.266 / 12.404 / 12.313
+  [6pt..1pt]  2  2  2  3  3  3 :  7.555 / 7.626 / 7.580
+  [6pt..1pt]  0  5  5  5  0  0 :  8.710 / 9.268 / 8.786
+  [6pt..1pt]  3  3  3  2  2  2 :  8.139 / 8.287 / 8.182
+  [6pt..1pt]  7  0  4  0  4  0 :  9.416 / 9.573 / 9.465
+  [6pt..1pt]  8  4  3  0  0  0 :  10.669 / 11.031 / 10.745
