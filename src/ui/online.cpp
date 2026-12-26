@@ -1336,8 +1336,9 @@ std::wstring App::localCubeHint() {
 }
 
 // What this program plays by itself on FIBS (Options, on unless switched off) is what FIBS's own settings do: forced
-// moves ("toggle automove") and, with all our checkers home and no contact left, bearing off ("toggle greedy").
-// Every roll of the bear-off is played by one fixed rule: a die takes a checker off if it can, else it fills an
+// moves ("toggle automove") and bearing off ("toggle greedy"): with all our checkers home and no contact left, or, if the
+// player chose so in Options, from the start of the race.
+// Every roll of it is played by one fixed rule: a die takes a checker off if it can, else it fills an
 // empty point. No engine and no table is asked. One checker per tick, then the move is sent. It looks at a turn once:
 // if the player has started the move, or FIBS refuses ours, the turn is the player's.
 void App::autoMoveStep() {
@@ -1346,7 +1347,7 @@ void App::autoMoveStep() {
         online_.bearKey = online_.tsKey;
         Play forced;
         online_.bearForced = autoForced_ && forcedPlay(online_.board, 0, online_.ts.roll(), forced);
-        online_.bearing = online_.ts.played().empty() && (online_.bearForced || autoBears(online_.board, 0));
+        online_.bearing = online_.ts.played().empty() && (online_.bearForced || autoBearsFibs());
         if (!online_.bearing) return;
         online_.bearMoves = online_.bearForced ? forced.moves : chooseBearoff(online_.board, 0, online_.ts.roll(), BearoffMode::Gaps).moves;
         online_.bearIdx = 0;
@@ -1451,8 +1452,8 @@ void App::onlineStep() {
     else if (!online_.autoRolled && online_.rollOrDouble && online_.inMatch && conn_.active() && !online_.oppDoubled &&
              !online_.oppResigned && !online_.weDoubled && !online_.waitingServer &&
              ((autoRoll_ && !online_.doublePrompt && (online_.mustRoll || !bs.mayDouble[0])) ||
-              (autoBearoff_ && autoRollBear_ && (online_.doublePrompt || online_.mustRoll || !bs.mayDouble[0]) &&  // (FIBS has asked)
-               isPureBearoff(online_.board, 0)))) {  // the player chose to roll here, cube or not
+              (autoRollBear_ && (online_.doublePrompt || online_.mustRoll || !bs.mayDouble[0]) &&  // (FIBS has asked)
+               autoBearsFibs()))) {  // the player chose to roll here, cube or not
         online_.autoRolled = true;
         onlineButton(BTN_ON_ROLL);
     }

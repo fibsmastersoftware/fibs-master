@@ -3,7 +3,7 @@
   <img src="assets/wordmark-light.png" width="440" alt="FIBS Master">
 </picture>
 
-# FIBS Master 1.1
+# FIBS Master 1.2
 
 A Windows backgammon program for people who play on [FIBS](http://www.fibs.com), the First Internet
 Backgammon Server. You play your own matches by hand, and the program keeps track of how you do: your rating
@@ -62,7 +62,7 @@ on the same PC.
 
 ## Install
 
-Download `FIBSMaster-1.1-setup.exe` from the [latest release](https://github.com/fibsmastersoftware/fibs-master/releases/latest) and run it on 64-bit Windows 10 (version 1809 or later) or Windows 11. Everything is in it: nothing else has to be downloaded,
+Download `FIBSMaster-1.2-setup.exe` from the [latest release](https://github.com/fibsmastersoftware/fibs-master/releases/latest) and run it on 64-bit Windows 10 (version 1809 or later) or Windows 11. Everything is in it: nothing else has to be downloaded,
 and it needs no administrator rights. The installer isn't signed, so Windows may say "Windows protected your PC": press **More info**, then
 **Run anyway**.
 
@@ -75,20 +75,22 @@ To play on FIBS you need a FIBS account. Against the computer you need none.
 
 You play your matches on FIBS yourself: FIBS Master never doubles, answers a double or a resignation, joins or invites for you, it
 suggests nothing there, and FIBS lists you as `FIBSMaster_V1`. It can save you clicks on forced moves, rolls and the bear-off, much as FIBS's own `automove`, `autoroll` and `greedy`
-settings do. Each of these has a switch in Options and is on by default:
+settings do. Each of these has a switch in Options, and is on unless it says otherwise:
 
 - **Forced moves**: a roll that allows only one play is played for you.
 - **Auto-roll**: your dice are rolled when you can't double. When you can, you press Roll or Double.
 - **Auto bear-off** (also a box beside the board, to switch during a game): once all your checkers are home and
   there is no contact left, your rolls are played for you by a fixed rule: a die takes a checker off if it can, otherwise it makes
   the move that leaves the most points covered. No analysis is used. Switch it off to play the bear-off yourself. [More about it](#smooth-bear-off)
+- **Auto bear-off starts: At the race** (off until you choose it): the same rule plays from the moment the two sides have passed each other, and brings your
+  checkers home too. While you could still lose a gammon that counts, the moves stay yours.
 - **Auto-roll during bear-off** (off until you switch it on; also a box beside the board): rolls for you while Auto bear-off
   is playing. It gives up your chance to double there. It never answers a double.
 - **Auto-reconnect** (FIBS): if the connection drops, you are logged in again. It needs a saved login, and it never
   invites anyone, accepts an invitation or resumes a match by itself.
 
 The first three and Auto-roll during bear-off also work in games on this PC, where there is more: Auto bear-off plays every roll there, as the
-suggestions recommend (**GNU**) or by that fixed rule (**Smooth**), from the race on if you like, and the next game of a match can start by itself.
+suggestions recommend (**GNU**) or by that fixed rule (**Smooth**), and the next game of a match can start by itself.
 
 When a FIBS match is over, **Invite again** (N) on its card sends the same opponent an invitation of the same length.
 

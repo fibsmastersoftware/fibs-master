@@ -120,7 +120,7 @@ inline const std::vector<OptionRow>& optionRows() {  // in the order of OptionId
         {L"Player details in chat", L"rating, experience, client, idle after names", {L"Off", L"On"}},
         {L"Tutor in local games", L"stops you once before a mistake", {L"Off", L"On"}},
         {L"Sounds", L"dice, checkers, your turn on FIBS, invitations", {L"Off", L"Quiet", L"Normal"}},
-        {L"Auto bear-off starts", L"at the race (local games): brings them home too", {L"All home", L"At the race"}},
+        {L"Auto bear-off starts", L"at the race: brings them home too", {L"All home", L"At the race"}},
         {L"Sound set", L"a click plays a sample", {L"Wood", L"Classy", L"Corny"}},
         {L"Win and loss animation", L"a short one over the board; a click ends it", {L"Off", L"On"}},
         {L"Side panel", L"game information, chat and lobby, beside the board", {L"Left", L"Right"}},
@@ -926,7 +926,9 @@ private:
     bool localActive_ = false, localTried_ = false;  // playing a forced move; looked at this turn already
     void setAutoBearoff(bool on);
     bool raceBear_ = false;  // Auto bear-off starts once the race is on, not only when all are home
-    bool autoBears(const bg::Board& b, int side) const;  // Auto bear-off plays this turn
+    bool autoBears(const bg::Board& b, int side, bg::BearoffMode style, bool gammonsCount) const;  // Auto bear-off plays this turn
+    bool autoBearsLocal(const bg::Board& b, int side) const;
+    bool autoBearsFibs() const;
     bg::BearoffMode bearoffStyle() const;  // the style that plays now
     bg::Play bearoffPlay(const bg::Board& b, int side, bg::Roll r);
     void localAutoStep();

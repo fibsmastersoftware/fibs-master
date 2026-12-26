@@ -5,7 +5,7 @@
 Every scenario runs its own local server and its own copy of the program with an empty data folder,
 several at a time (under a minute). It all happens on a hidden desktop (hidden.py): no window is ever seen.
 The main promise checked: the program never rolls, doubles, answers, joins or invites by itself, and moves
-only to bear off with all checkers home and no contact (unless that is switched off),
+only to bear off with no contact left (unless that is switched off),
 and no engine works for the player while a FIBS match is on.
 Exit code 0 = pass.
 """
@@ -997,6 +997,7 @@ def run(label, script, settings="", pos=START, name="Bob", wait=6, keys="", pict
 ERIN = ["5 Erin - - 1 0 1900.00 300 0 1700000000 host x -", "6"]
 GAPS = ({6: 1, 5: 3}, {24: 15}, 11, (2, 1))  # no die takes a checker off
 HALF = ({6: 2, 3: 1}, {24: 15}, 12, (4, 3))  # one die does, the other doesn't
+GAMMON = ({12: 5, 6: 10}, {24: 3}, 0, (3, 1))  # a race that can be lost as a gammon
 OUTSIDE = ({9: 1, 8: 1, 6: 1, 4: 1}, {24: 15}, 11, (3, 1))  # a race, two not home
 RACE = ({6: 2, 3: 2}, {24: 15}, 11, (6, 3))  # all home, no contact, both dice bear off: 6/off 3/off
 
@@ -1121,7 +1122,11 @@ def main():
         **{"bear_%s_%s" % (n, s): dict(script="move", pos=p, settings="fibs_auto_bearoff=1\nbearoff_from_race=1\nbearoff_style=%d\n" % s + (on if s == 3 else ""))
            for n, p in (("none", GAPS), ("half", HALF), ("race", OUTSIDE), ("contact", START)) for s in (1, 3)},
         "on_bear": dict(script="move", pos=RACE, settings=on),
-        "race_noroll": dict(script="turn", pos=OUTSIDE, settings="bearoff_from_race=1\nroll_in_bearoff=1\n"),
+        "race_roll": dict(script="turn", pos=OUTSIDE, settings="bearoff_from_race=1\nroll_in_bearoff=1\n"),
+        "race_off": dict(script="move", pos=OUTSIDE, settings="bearoff_from_race=0\n"),
+        "race_off_roll": dict(script="turn", pos=OUTSIDE, settings="bearoff_from_race=0\nroll_in_bearoff=1\n"),
+        "race_gammon": dict(script="move", pos=GAMMON, settings="bearoff_from_race=1\n"),
+        "race_gammon_roll": dict(script="turn", pos=GAMMON, settings="bearoff_from_race=1\nroll_in_bearoff=1\n"),
         "bear_roll": dict(script="turn", pos=RACE, settings="fibs_auto_bearoff=1\nroll_in_bearoff=1\n"),
         "bear_roll_off": dict(script="turn", pos=RACE, settings="fibs_auto_bearoff=0\nroll_in_bearoff=1\n"),
         "bear_roll_contact": dict(script="turn", settings="fibs_auto_bearoff=1\nroll_in_bearoff=1\n"),
@@ -1155,7 +1160,7 @@ def main():
                all(r.ready and r.alive for r in got.values())),
               ("board style 3 requested", "set boardstyle 3" in got["bot"].alone),
               ("the board is asked for after the roll", got["bot"].alone.count("board") >= 2)]
-    checks += [("never acts by itself: " + k, r.acted == []) for k, r in got.items() if k not in ("bearoff", "on_bear", "bear_none_1", "bear_none_3", "bear_half_1", "bear_half_3", "bear_roll", "forced", "on_move", "silent_on")]
+    checks += [("never acts by itself: " + k, r.acted == []) for k, r in got.items() if k not in ("bearoff", "on_bear", "bear_none_1", "bear_none_3", "bear_half_1", "bear_half_3", "bear_race_1", "bear_race_3", "race_roll", "bear_roll", "forced", "on_move", "silent_on")]
     history = lambda k: [h for h in got[k].files.get("history.txt", "").splitlines() if h.startswith("m ")]
     checks += [
         ("a match by hand is recorded as by hand", len(history("won")) == 1 and history("won")[0].split()[2:5] == ["1", "7", "0"]),
@@ -1200,7 +1205,10 @@ def main():
          not [g for r in got.values() for g in r.alone if g.startswith(("kibitz", "say", "tell", "shout"))] and not got["greet_off"].box and not got["greet_resume"].box),
         ("on FIBS every roll of the bear-off is played by the fixed rule, whatever style is chosen", got["on_bear"].acted == ["move 6-off 3-off"] and
          all(got["bear_none_%d" % s].acted == ["move 5-3 5-4"] and got["bear_half_%d" % s].acted == ["move 6-2 3-off"] for s in (1, 3))),
-        ("... but nothing before all checkers are home, or with contact", not any(got[k].acted for k in got if k.startswith(("bear_race", "bear_contact")) or k == "race_noroll")),
+        ("with At the race it brings the checkers home too, and Auto-roll during bear-off rolls there", all(got["bear_race_%d" % s].acted == ["move 9-6 6-5"] for s in (1, 3)) and
+         got["race_roll"].acted == ["roll", "move 9-6 6-5"]),
+        ("... but nothing before that without it, while a gammon could be lost, or with contact",
+         not any(got[k].acted for k in ("race_off", "race_off_roll", "race_gammon", "race_gammon_roll", "bear_contact_1", "bear_contact_3"))),
         ("auto-roll during bear-off rolls once, then bears off", got["bear_roll"].acted == ["roll", "move 6-off 3-off"]),
         ("ticking the box beside the board bears off at once", [g for g in got["bear_box"].after if g.split()[0] in GAME] == ["move 6-off 3-off"] and
          "fibs_auto_bearoff=1" in got["bear_box"].files.get("settings.txt", "")),

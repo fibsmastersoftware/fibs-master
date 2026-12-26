@@ -1,8 +1,8 @@
 #pragma once
 
 // The program's name and version, in one place.
-#define FIBSMASTER_VERSION "1.1"
-#define kAppTitle L"FIBS Master v1.1"
+#define FIBSMASTER_VERSION "1.2"
+#define kAppTitle L"FIBS Master v1.2"
 constexpr const wchar_t* kDataFolder = L"FIBSMaster";  // in %APPDATA%
 
 // What we tell FIBS we are when logging in; every player sees it in the player list. It is the same for everyone.

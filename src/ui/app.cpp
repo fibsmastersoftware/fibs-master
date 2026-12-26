@@ -1277,13 +1277,19 @@ void App::setAutoBearoff(bool on) {
 // Local games: Smooth is a fixed rule, GNU plays what the suggestions show.
 BearoffMode App::bearoffStyle() const { return bearoffStyle_; }
 
-// The simple style leaves a race to the player while a gammon that counts could still be lost.
-bool App::autoBears(const Board& b, int side) const {
+// The fixed rule leaves a race to the player while a gammon that counts could still be lost.
+bool App::autoBears(const Board& b, int side, BearoffMode style, bool gammonsCount) const {
     if (!autoBearoff_) return false;
     if (isPureBearoff(b, side)) return true;
-    if (onlineView() || !raceBear_ || !isRace(b, side)) return false;
-    if (bearoffStyle() == BearoffMode::Best || !gammonRisk(b, side)) return true;
-    return match_.length() > 0 && match_.length() - match_.score(1 - side) <= match_.cube();
+    if (!raceBear_ || !isRace(b, side)) return false;
+    return style == BearoffMode::Best || !gammonsCount || !gammonRisk(b, side);
+}
+bool App::autoBearsLocal(const Board& b, int side) const {
+    return autoBears(b, side, bearoffStyle(), match_.length() == 0 || match_.length() - match_.score(1 - side) > match_.cube());
+}
+bool App::autoBearsFibs() const {  // always by the fixed rule
+    const auto& bs = online_.bs;
+    return autoBears(online_.board, 0, BearoffMode::Gaps, bs.unlimited() || bs.matchLength - bs.score[1] > bs.cube);
 }
 
 Play App::bearoffPlay(const Board& b, int side, Roll r) {
@@ -1310,7 +1316,7 @@ void App::localAuto() {
         InvalidateRect(hwnd_, nullptr, FALSE);
         return;
     }
-    if (!physicalDice_ && ph == Phase::PreRoll && autoBearoff_ && autoRollBear_ && isPureBearoff(match_.board(), match_.turn())) {
+    if (!physicalDice_ && ph == Phase::PreRoll && autoRollBear_ && autoBearsLocal(match_.board(), match_.turn())) {
         rollPressed();
         InvalidateRect(hwnd_, nullptr, FALSE);
         return;
@@ -1331,7 +1337,7 @@ void App::localAuto() {
         localBear_ = false;
         if (autoForced_ && ts.noMoves()) localMoves_.clear();
         else if (autoForced_ && forcedPlay(ts.startBoard(), ts.side(), ts.roll(), p)) localMoves_ = p.moves;
-        else if (autoBears(ts.startBoard(), ts.side())) {
+        else if (autoBearsLocal(ts.startBoard(), ts.side())) {
             localMoves_ = bearoffPlay(ts.startBoard(), ts.side(), ts.roll()).moves;
             localBear_ = true;
         } else return;
