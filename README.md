@@ -3,7 +3,7 @@
   <img src="assets/wordmark-light.png" width="440" alt="FIBS Master">
 </picture>
 
-# FIBS Master 1.0
+# FIBS Master 1.1
 
 A Windows backgammon program for people who play on [FIBS](http://www.fibs.com), the First Internet
 Backgammon Server. You play your own matches by hand, and the program keeps track of how you do: your rating
@@ -62,7 +62,7 @@ on the same PC.
 
 ## Install
 
-Download `FIBSMaster-1.0-setup.exe` from the [latest release](https://github.com/fibsmastersoftware/fibs-master/releases/latest) and run it on 64-bit Windows 10 (version 1809 or later) or Windows 11. Everything is in it: nothing else has to be downloaded,
+Download `FIBSMaster-1.1-setup.exe` from the [latest release](https://github.com/fibsmastersoftware/fibs-master/releases/latest) and run it on 64-bit Windows 10 (version 1809 or later) or Windows 11. Everything is in it: nothing else has to be downloaded,
 and it needs no administrator rights. The installer isn't signed, so Windows may say "Windows protected your PC": press **More info**, then
 **Run anyway**.
 
@@ -73,21 +73,22 @@ To play on FIBS you need a FIBS account. Against the computer you need none.
 
 ## You play your own game
 
-Every decision on FIBS is yours: FIBS Master never doubles, answers a double or a resignation, joins, invites or chooses a
-move for you, and FIBS lists you as `FIBSMaster_V1`. It can save you clicks where there is nothing to decide, much as FIBS's own `automove`, `autoroll` and `greedy`
+You play your matches on FIBS yourself: FIBS Master never doubles, answers a double or a resignation, joins or invites for you, it
+suggests nothing there, and FIBS lists you as `FIBSMaster_V1`. It can save you clicks on forced moves, rolls and the bear-off, much as FIBS's own `automove`, `autoroll` and `greedy`
 settings do. Each of these has a switch in Options and is on by default:
 
 - **Forced moves**: a roll that allows only one play is played for you.
 - **Auto-roll**: your dice are rolled when you can't double. When you can, you press Roll or Double.
 - **Auto bear-off** (also a box beside the board, to switch during a game): once all your checkers are home and
-  there is no contact left, a roll is played for you when every die takes a checker off. Any other roll is yours to play.
+  there is no contact left, your rolls are played for you by a fixed rule: a die takes a checker off if it can, otherwise it makes
+  the move that leaves the most points covered. No analysis is used. Switch it off to play the bear-off yourself. [More about it](#smooth-bear-off)
 - **Auto-roll during bear-off** (off until you switch it on; also a box beside the board): rolls for you while Auto bear-off
   is playing. It gives up your chance to double there. It never answers a double.
 - **Auto-reconnect** (FIBS): if the connection drops, you are logged in again. It needs a saved login, and it never
   invites anyone, accepts an invitation or resumes a match by itself.
 
 The first three and Auto-roll during bear-off also work in games on this PC, where there is more: Auto bear-off plays every roll there, as the
-suggestions recommend (**GNU**) or by a fixed rule (**Regular**), from the race on if you like, and the next game of a match can start by itself.
+suggestions recommend (**GNU**) or by that fixed rule (**Smooth**), from the race on if you like, and the next game of a match can start by itself.
 
 When a FIBS match is over, **Invite again** (N) on its card sends the same opponent an invitation of the same length.
 
@@ -95,6 +96,28 @@ Move a checker by dragging it, or click it and then where it should go. Before y
 
 You can also write a greeting (Options, the Online menu, or **Greeting** by the match chat), for example "Hi, good luck!". When a new match starts it waits in the match chat's box, and Enter sends it.
 It is off until you write one.
+
+## Smooth bear-off
+
+Smooth is the style of Auto bear-off on FIBS, and one of two in local games. It plays one die at a time, the higher first:
+
+1. If the die can take a checker off, it does.
+2. If not, it makes the move that leaves the most home points covered, so that more of the next rolls take checkers off.
+3. If several moves do that, it moves from the tallest stack, and then from the highest point.
+
+![The same roll played two ways](assets/guide/smooth.png)
+
+Left: 2-1 to play, and neither die takes a checker off. Middle: moving the rearmost checkers puts all five on the 4 point, and 10 of the 36
+next rolls take two or more off. Right: Smooth covers five points, and 25 of the 36 do.
+
+It is a fixed rule: it doesn't calculate, look ahead or ask the engine. Wins in bear-offs that began in computer games, against a perfect opponent
+(worked out exactly, [`tools/bearoff_study.cpp`](tools/bearoff_study.cpp)): perfect play 66.0%, Smooth 65.4%, always moving the rearmost checker 64.2%.
+When the rule starts as soon as the two sides have passed each other, it gains as well: 50.8% instead of 49.1% in close races
+([`tools/race_study.cpp`](tools/race_study.cpp)).
+
+The idea isn't ours. Antonio Ortega described [smoothing](http://www.bkgm.com/articles/Ortega/Smoothing/index.html) in 1993, and Walter Trice gave much the same
+rule in [When Not To Bear Off](https://www.gammonvillage.com/backgammon-shop/magazine/articles/when-not-to-bear-off.cfm) (GammonVillage, 2004). Both also explain
+the exceptions, which a fixed rule like this one leaves out.
 
 ## Sounds
 

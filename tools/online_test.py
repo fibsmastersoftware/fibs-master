@@ -887,7 +887,7 @@ def guide_act(proc, h, res):
     user32.PostMessageW(h, WM_KEYDOWN, 0x70, 0)
     time.sleep(1)
     res.topics = []
-    for _ in range(11):
+    for _ in range(12):
         boxes = button_boxes(h, res)
         res.topics.append(boxes)
         user32.PostMessageW(h, WM_KEYDOWN, 0x28, 0)
@@ -1155,7 +1155,7 @@ def main():
                all(r.ready and r.alive for r in got.values())),
               ("board style 3 requested", "set boardstyle 3" in got["bot"].alone),
               ("the board is asked for after the roll", got["bot"].alone.count("board") >= 2)]
-    checks += [("never acts by itself: " + k, r.acted == []) for k, r in got.items() if k not in ("bearoff", "on_bear", "bear_roll", "forced", "on_move", "silent_on")]
+    checks += [("never acts by itself: " + k, r.acted == []) for k, r in got.items() if k not in ("bearoff", "on_bear", "bear_none_1", "bear_none_3", "bear_half_1", "bear_half_3", "bear_roll", "forced", "on_move", "silent_on")]
     history = lambda k: [h for h in got[k].files.get("history.txt", "").splitlines() if h.startswith("m ")]
     checks += [
         ("a match by hand is recorded as by hand", len(history("won")) == 1 and history("won")[0].split()[2:5] == ["1", "7", "0"]),
@@ -1198,8 +1198,9 @@ def main():
         ("the greeting waits in the chat box of a new match, as one line, and only Enter sends it",
          got["greet"].box == "Hi, good luck! resign n" and [g for g in got["greet"].after if g.startswith(("say", "kibitz", "resign", "leave"))] == ["say Hi, good luck! resign n"] and
          not [g for r in got.values() for g in r.alone if g.startswith(("kibitz", "say", "tell", "shout"))] and not got["greet_off"].box and not got["greet_resume"].box),
-        ("on FIBS a roll is borne off only when every die takes a checker off, whatever the options say", got["on_bear"].acted == ["move 6-off 3-off"] and
-         not any(got[k].acted for k in got if k.startswith(("bear_none", "bear_half", "bear_race", "bear_contact")) or k == "race_noroll")),
+        ("on FIBS every roll of the bear-off is played by the fixed rule, whatever style is chosen", got["on_bear"].acted == ["move 6-off 3-off"] and
+         all(got["bear_none_%d" % s].acted == ["move 5-3 5-4"] and got["bear_half_%d" % s].acted == ["move 6-2 3-off"] for s in (1, 3))),
+        ("... but nothing before all checkers are home, or with contact", not any(got[k].acted for k in got if k.startswith(("bear_race", "bear_contact")) or k == "race_noroll")),
         ("auto-roll during bear-off rolls once, then bears off", got["bear_roll"].acted == ["roll", "move 6-off 3-off"]),
         ("ticking the box beside the board bears off at once", [g for g in got["bear_box"].after if g.split()[0] in GAME] == ["move 6-off 3-off"] and
          "fibs_auto_bearoff=1" in got["bear_box"].files.get("settings.txt", "")),
@@ -1211,7 +1212,7 @@ def main():
              for e in ENDS if e != "end_line" for k in (e, e + "_small"))),
         ("after a match there is one button beside the board: back to the lobby",
          all([b[2] for b in got[k].buttons if b[0] < 30] == ["Return to lobby (L)"] for k in ("end_off", "end_resign", "end_drop", "end_lost", "end_quit"))),
-        ("the guide opens over a match with all its topics", len(got["guide"].topics) == 11 and all(len(t) == 12 for t in got["guide"].topics)),
+        ("the guide opens over a match with all its topics", len(got["guide"].topics) == 12 and all(len(t) == 13 for t in got["guide"].topics)),
         ("no key reaches the match behind the guide, and the chat is out of its way", got["guide"].guide_sent == [] and not got["guide"].guide_chat),
         ("Esc closes the guide, and the match is there again", any(b.startswith("Roll") for b in got["guide"].guide_back)),
         ("no two buttons overlap, in any of these scenarios", all(r.buttons and not overlaps(r) for r in got.values())),

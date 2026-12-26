@@ -104,7 +104,7 @@ inline const std::vector<OptionRow>& optionRows() {  // in the order of OptionId
     static const std::vector<OptionRow> rows = {
         {L"Suggestions in local games", L"moves and cube (key H). Not in FIBS matches", {L"Off", L"On"}},
         {L"Analysis depth", L"3-ply mostly takes 1 to 6 s. XG calls these 3 and 4", {L"GNU 2-ply", L"GNU 3-ply"}},
-        {L"Auto bear-off", L"GNU is best. On FIBS: only what bears off at once", {L"Off", L"GNU", L"Regular"}},
+        {L"Auto bear-off", L"GNU is best. On FIBS always Smooth, no analysis", {L"Off", L"GNU", L"Smooth"}},
         {L"Forced moves", L"played for you when a roll allows only one play", {L"Off", L"On"}},
         {L"Auto-roll", L"rolls for you when you can't double", {L"Off", L"On"}},
         {L"Auto-roll during bear-off", L"with Auto bear-off; gives up the chance to double", {L"Off", L"On"}},

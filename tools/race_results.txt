@@ -1,0 +1,17 @@
+20000 games, 200 trials for each start
+
+=== Race starts, not all home: 8134 ===
+method                        avg rolls      wins    against Regular all
+Regular home, Regular off       10.2866    23.94%     +0.000% +- 0.000
+Regular home, Smooth off        10.2198    24.46%     +0.514% +- 0.026
+Smooth home, Regular off        10.2768    24.02%     +0.081% +- 0.006
+Smooth home, Smooth off         10.2139    24.51%     +0.567% +- 0.028
+(Regular home, best off)        10.1937    24.67%     +0.727% +- 0.030
+
+=== ... of them close (20 to 80% wins): 2014 ===
+method                        avg rolls      wins    against Regular all
+Regular home, Regular off        9.0465    49.08%     +0.000% +- 0.000
+Regular home, Smooth off         8.9682    50.62%     +1.544% +- 0.080
+Smooth home, Regular off         9.0345    49.33%     +0.250% +- 0.022
+Smooth home, Smooth off          8.9607    50.79%     +1.713% +- 0.087
+(Regular home, best off)         8.9415    51.24%     +2.157% +- 0.085

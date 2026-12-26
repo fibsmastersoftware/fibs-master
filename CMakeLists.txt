@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(FIBSMaster VERSION 1.0 LANGUAGES C CXX RC)
+project(FIBSMaster VERSION 1.1 LANGUAGES C CXX RC)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -88,6 +88,9 @@ target_link_libraries(dicetest PRIVATE bgcore)
 # Exact comparison of bear-off methods (see tools/bearoff_study.cpp)
 add_executable(bearoff_study tools/bearoff_study.cpp)
 target_link_libraries(bearoff_study PRIVATE bgcore)
+# The same from the start of the race (see tools/race_study.cpp)
+add_executable(race_study tools/race_study.cpp)
+target_link_libraries(race_study PRIVATE bgcore)
 add_executable(ai_levels tools/ai_levels.cpp)
 target_link_libraries(ai_levels PRIVATE bgcore)
 # Quality of the computer's cube decisions at each level

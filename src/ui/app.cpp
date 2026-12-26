@@ -558,7 +558,7 @@ void App::loadSettings() {
     physicalDice_ = get("physical", 0) != 0;
     showHint_ = get("hint", 0) != 0;
     autoBearoff_ = get("fibs_auto_bearoff", 1) != 0;
-    bearoffStyle_ = get("bearoff_style", 3) == 1 ? BearoffMode::Usual : BearoffMode::Best;  // (2 was Fancy, once a choice)
+    bearoffStyle_ = get("bearoff_style", 3) == 3 ? BearoffMode::Best : BearoffMode::Gaps;  // (1 was Regular, once a choice)
     raceBear_ = get("bearoff_from_race", 0) != 0;
     autoForced_ = get("forced_moves", 1) != 0;
     autoRoll_ = get("roll_when_no_double", 1) != 0;
@@ -706,7 +706,7 @@ bool App::optionChoice(int row, int c) {
     switch (row) {
         case OPT_HINT: showHint_ = c == 1; break;
         case OPT_BEAROFF:
-            if (c) bearoffStyle_ = c == 1 ? BearoffMode::Best : BearoffMode::Usual;
+            if (c) bearoffStyle_ = c == 1 ? BearoffMode::Best : BearoffMode::Gaps;
             setAutoBearoff(c != 0);
             break;
         case OPT_FORCED: autoForced_ = c == 1; break;
@@ -1274,7 +1274,7 @@ void App::setAutoBearoff(bool on) {
     online_.bearKey.clear();
 }
 
-// Local games: Regular is a fixed rule, GNU plays what the suggestions show.
+// Local games: Smooth is a fixed rule, GNU plays what the suggestions show.
 BearoffMode App::bearoffStyle() const { return bearoffStyle_; }
 
 // The simple style leaves a race to the player while a gammon that counts could still be lost.

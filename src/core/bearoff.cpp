@@ -150,7 +150,7 @@ void prepareBearoffTable() { std::call_once(g_once, buildTable); }
 const wchar_t* bearoffModeName(BearoffMode m) {
     switch (m) {
         case BearoffMode::Usual: return L"Regular";
-        case BearoffMode::Gaps: return L"Fancy";
+        case BearoffMode::Gaps: return L"Smooth";
         case BearoffMode::Best: return L"GNU";
         default: return L"Off";
     }

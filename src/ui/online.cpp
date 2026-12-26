@@ -1337,8 +1337,8 @@ std::wstring App::localCubeHint() {
 
 // What this program plays by itself on FIBS (Options, on unless switched off) is what FIBS's own settings do: forced
 // moves ("toggle automove") and, with all our checkers home and no contact left, bearing off ("toggle greedy").
-// A roll is borne off only when every die takes a checker off; with any other there is something to choose, and it is
-// the player's. No engine and no table is asked. One checker per tick, then the move is sent. It looks at a turn once:
+// Every roll of the bear-off is played by one fixed rule: a die takes a checker off if it can, else it fills an
+// empty point. No engine and no table is asked. One checker per tick, then the move is sent. It looks at a turn once:
 // if the player has started the move, or FIBS refuses ours, the turn is the player's.
 void App::autoMoveStep() {
     if (!online_.moving) { online_.bearing = false; return; }
@@ -1348,11 +1348,7 @@ void App::autoMoveStep() {
         online_.bearForced = autoForced_ && forcedPlay(online_.board, 0, online_.ts.roll(), forced);
         online_.bearing = online_.ts.played().empty() && (online_.bearForced || autoBears(online_.board, 0));
         if (!online_.bearing) return;
-        online_.bearMoves = online_.bearForced ? forced.moves : chooseBearoff(online_.board, 0, online_.ts.roll(), BearoffMode::Usual).moves;
-        if (!online_.bearForced && !std::all_of(online_.bearMoves.begin(), online_.bearMoves.end(), [](const Move& m) { return m.to == kOff; })) {
-            online_.bearing = false;
-            return;
-        }
+        online_.bearMoves = online_.bearForced ? forced.moves : chooseBearoff(online_.board, 0, online_.ts.roll(), BearoffMode::Gaps).moves;
         online_.bearIdx = 0;
         selected_ = -1;
         online_.message = L"You rolled " + std::to_wstring(online_.bs.myDice[0]) + L"-" + std::to_wstring(online_.bs.myDice[1]) +
